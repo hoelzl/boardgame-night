@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anthropics/claude-code/main/config-schema.json",
+  "hooks": {
+    "postToolUse": [
+      {
+        "matcher": {
+          "tool": ["Edit", "Write"],
+          "filePath": "**/*.py"
+        },
+        "commands": [
+          {
+            "command": "uv run ruff format {{filePath}}",
+            "description": "Format Python file with ruff",
+            "failAction": "notify"
+          },
+          {
+            "command": "uv run ruff check --fix {{filePath}}",
+            "description": "Lint Python file with ruff",
+            "failAction": "notify"
+          }
+        ]
+      }
+    ]
+  }
+}
